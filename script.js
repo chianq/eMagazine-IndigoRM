@@ -10,6 +10,9 @@ const readingLinks = [...readingMenu.querySelectorAll('a')];
 const chapters = readingLinks.map(link => document.getElementById(link.hash.slice(1)));
 let frame = 0;
 let activeChapter = -2;
+let heroScrollOffset = -1;
+const heroMotion = matchMedia('(prefers-reduced-motion: no-preference)');
+const compactHero = matchMedia('(max-width: 960px)');
 
 function sizeMagazine() {
   const width = document.documentElement.clientWidth;
@@ -28,6 +31,14 @@ function updateReading() {
   const {clientHeight, scrollHeight} = document.documentElement;
   const readingLine = clientHeight * .26;
   const introTop = intro.getBoundingClientRect().top;
+  const heroScrollLimit = compactHero.matches ? 12 : 18;
+  const nextHeroOffset = heroMotion.matches
+    ? Math.max(0, Math.min(window.scrollY * .085, heroScrollLimit))
+    : 0;
+  if (nextHeroOffset !== heroScrollOffset) {
+    heroScrollOffset = nextHeroOffset;
+    hero.style.setProperty('--hero-scroll-offset', `${heroScrollOffset}px`);
+  }
   const readingDistance = readingLine - introTop;
   const remainingScroll = scrollHeight - clientHeight - window.scrollY;
   const progress = Math.max(0, Math.min(1, readingDistance / Math.max(1, readingDistance + remainingScroll)));
@@ -82,6 +93,7 @@ window.addEventListener('resize', () => {
   scheduleReadingUpdate();
 });
 window.addEventListener('pageshow', scheduleReadingUpdate);
+heroMotion.addEventListener('change', scheduleReadingUpdate);
 new ResizeObserver(scheduleReadingUpdate).observe(magazine);
 new IntersectionObserver(([entry]) => {
   hero.classList.toggle('hero-visible', entry.isIntersecting && entry.intersectionRatio >= .35);
@@ -163,4 +175,177 @@ for (const element of playerElements) {
   for (const name of ['play', 'playing', 'pause', 'ended', 'emptied']) audio.addEventListener(name, reflectPlayback);
   for (const name of ['timeupdate', 'durationchange', 'loadedmetadata', 'emptied', 'ended']) audio.addEventListener(name, reflectTime);
   audio.src = element.dataset.audio;
+}
+
+
+const coverStage = document.querySelector('.cover-stage');
+const coverHotspot = coverStage.querySelector('.cover-hotspot');
+const blueDetail = coverStage.querySelector('.cover-blue');
+const coverFigure = coverStage.closest('figure');
+const albumCredit = coverFigure.querySelector('.cover-credit-cover');
+const blueCredit = coverFigure.querySelector('.cover-credit-blue');
+const coverHint = coverFigure.querySelector('.cover-hint');
+let coverHovered = false;
+let coverPinned = false;
+
+function renderCover() {
+  const zoomed = coverHovered || coverPinned;
+  coverStage.classList.toggle('is-zoomed', zoomed);
+  coverStage.classList.toggle('is-pinned', coverPinned);
+  coverHotspot.setAttribute('aria-pressed', String(zoomed));
+  blueDetail.setAttribute('aria-hidden', String(!zoomed));
+  coverFigure.classList.toggle('is-zoomed', zoomed);
+  albumCredit.setAttribute('aria-hidden', String(zoomed));
+  blueCredit.setAttribute('aria-hidden', String(!zoomed));
+  coverHint.setAttribute('aria-hidden', String(zoomed));
+  coverHotspot.setAttribute('aria-label', zoomed ? 'Trở về bìa Indigo' : 'Xem cận cảnh bức Blue của Yun Hyungkeun');
+}
+
+coverHotspot.addEventListener('pointerenter', event => {
+  if (event.pointerType === 'mouse') {
+    coverHovered = true;
+    renderCover();
+  }
+});
+coverHotspot.addEventListener('pointerleave', event => {
+  if (event.pointerType === 'mouse') {
+    coverHovered = false;
+    renderCover();
+  }
+});
+coverHotspot.addEventListener('click', event => {
+  if (event.detail === 0 || event.pointerType !== 'mouse') {
+    coverPinned = !coverPinned;
+    coverHovered = false;
+    renderCover();
+  }
+});
+coverHotspot.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    coverPinned = false;
+    coverHovered = false;
+    renderCover();
+  }
+});
+coverHotspot.addEventListener('blur', () => {
+  if (coverPinned) {
+    coverPinned = false;
+    renderCover();
+  }
+});
+
+const coverHintObserver = new IntersectionObserver(([entry]) => {
+  coverStage.classList.toggle('draw-attention', entry.isIntersecting && entry.intersectionRatio >= .35);
+}, {threshold: .35});
+coverHintObserver.observe(coverStage);
+
+const editorialSelectors = {
+  rise: [
+    '.intro .lead-copy',
+    '.intro-caption',
+    '.chapter-header p:has(+ h2)',
+    '.chapter-opening > p',
+    '.painting-copy',
+    '.collage-column > p',
+    '.track-label',
+    '.track-columns p:not(.audio-panel p)',
+    '.portrait-quote-copy p + p',
+    '.no2-copy > p',
+    '.no2-quote p:not(.no2-quote-text)',
+    '.epilogue-intro',
+    '.epilogue-quote p + p',
+    '.epilogue-row > p',
+    '.closing-row > div:last-child > p',
+    '.footer-credits'
+  ],
+  photo: [
+    '.intro-lead > :not(.lead-copy)',
+    '.intro-figure > :has(img)',
+    '.chapter-card',
+    '.chapter-header > :first-child',
+    '.cover-inspect',
+    '.portrait-quote-image',
+    '.portrait-quote-copy > :first-child',
+    '.collage-column > div:has(img)',
+    '.track-column [role="heading"]',
+    '.flower-strips',
+    '.change-collage',
+    '.audio-panel',
+    '.no2-art > .no2-title, .no2-art > .no2-photo',
+    '.no2-player',
+    '.no2-quote .quote-rule, .no2-quote-line > div',
+    '.epilogue-ear',
+    '.epilogue-denim',
+    '.epilogue-quote-mark',
+    '.epilogue-row > div:has(img)',
+    '.resource-card',
+    '.footer-wordmark'
+  ],
+  title: ['.chapter-header h2'],
+  lines: [
+    '.portrait-quote-copy p:first-child',
+    '.no2-quote-text',
+    '.epilogue-quote p:first-of-type'
+  ]
+};
+
+function prepareEditorialLines(target) {
+  const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+  while (walker.nextNode()) textNodes.push(walker.currentNode);
+  const words = [];
+
+  for (const node of textNodes) {
+    const fragment = document.createDocumentFragment();
+    for (const token of node.data.match(/\s+|\S+/gu) || []) {
+      if (!token.trim()) {
+        fragment.append(token);
+        continue;
+      }
+      const word = document.createElement('span');
+      word.className = 'editorial-line-word';
+      word.textContent = token;
+      fragment.append(word);
+      words.push(word);
+    }
+    node.replaceWith(fragment);
+  }
+  return words;
+}
+
+function setEditorialLineDelays(words) {
+  let lineTop = -Infinity;
+  let line = -1;
+  for (const word of words) {
+    const top = word.getBoundingClientRect().top;
+    if (Math.abs(top - lineTop) > 7) {
+      lineTop = top;
+      line++;
+    }
+    word.style.setProperty('--line-delay', `${line * 120}ms`);
+  }
+}
+
+const editorialReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+if (!editorialReducedMotion.matches && 'IntersectionObserver' in window) {
+  const wordsByTarget = new WeakMap();
+  const editorialEntered = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const target = entry.target;
+      const words = wordsByTarget.get(target);
+      if (words) setEditorialLineDelays(words);
+      target.classList.remove('editorial-waiting');
+      observer.unobserve(target);
+    }
+  }, {threshold: .08});
+
+  for (const [effect, selectors] of Object.entries(editorialSelectors)) {
+    for (const target of document.querySelectorAll(selectors.join(', '))) {
+      if (target.getBoundingClientRect().top < innerHeight) continue;
+      if (effect === 'lines') wordsByTarget.set(target, prepareEditorialLines(target));
+      target.classList.add(`editorial-${effect}`, 'editorial-waiting');
+      editorialEntered.observe(target);
+    }
+  }
 }
