@@ -55,7 +55,7 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 .no2-title { width: 40.9375%; aspect-ratio: 524 / 333; }
 .no2-photo { width: 72.578125%; height: 100%; }
 .no2-overprint { left: -37.62%; top: 37.72%; width: 46.62%; aspect-ratio: 433.042 / 138.918; }
-.no2-player { position: absolute; bottom: 0; left: 0; width: calc(27.42% - 20px); }
+.no2-player { position: absolute; bottom: 0; left: 0; width: calc(27.42% - px); }
 .epilogue-quote { --quote-decoration: #aaa; padding-inline-start: 34px; }
 .epilogue-quote-mark { position: absolute; left: 0; top: 1px; width: 23px; height: auto; opacity: .32; }
 .epilogue-quote::before {
@@ -145,7 +145,7 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 .audio-player-inline {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 0 24px;
+  gap: 0 20px;
   align-items: start;
   --audio-played: #1e1e1e;
   --audio-remaining: #707070;
