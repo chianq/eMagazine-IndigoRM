@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="assets/favicon.jpg">
   <meta name="description" content="Indigo — cuốn lưu trữ cuối cùng của tuổi đôi mươi.">
   <link rel="stylesheet" href="layout.css">
-  <link rel="stylesheet" href="styles.css?v=indigo-no2-v2">
+  <link rel="stylesheet" href="styles.css?v=indigo-no2-v3">
   <script src="script.js?v=indigo-no2-v2" defer></script>
 </head>
 <body>
@@ -434,17 +434,23 @@
 </div>
 </div>
 </div>
-<div class="no2-player flex items-center" data-node-id="66:2203">
-<div class="audio-player audio-player-inline" data-track="No.2" data-audio="audio/no2.mp3"><button class="audio-toggle" type="button" aria-label="Phát No.2">
-<span class="audio-toggle-icon" aria-hidden="true"><img class="audio-play-icon" src="assets/play-light.svg" alt=""><img class="audio-pause-icon" src="assets/pause-light.svg" alt=""></span></button>
-<div class="audio-timeline">
-  <input class="audio-seek" type="range" min="0" max="0" value="0" step="0.1" aria-label="Tua No.2" disabled>
-  <span class="audio-current">0:00</span>
-  <span class="audio-duration">0:00</span>
-</div>
-<audio preload="metadata"></audio>
-<p class="audio-status" role="status" hidden></p>
-</div>
+<div class="no2-player audio-panel flex flex-col items-stretch" data-node-id="120:24">
+  <div class="paper-audio-heading">
+    <p>No.2 (with Park Jiyoon)</p>
+    <p>RM, Park Jiyoon</p>
+  </div>
+  <div class="audio-player audio-player-panel" data-track="No.2" data-audio="audio/no2.mp3">
+    <div class="audio-timeline">
+      <input class="audio-seek" type="range" min="0" max="0" value="0" step="0.1" aria-label="Tua No.2" disabled>
+      <span class="audio-current">0:00</span>
+      <span class="audio-duration">0:00</span>
+    </div>
+    <button class="audio-toggle" type="button" aria-label="Phát No.2">
+      <span class="audio-toggle-icon" aria-hidden="true"><img class="audio-play-icon" src="assets/play-panel.svg" alt=""><img class="audio-pause-icon" src="assets/pause-panel.svg" alt=""></span>
+    </button>
+    <audio preload="metadata"></audio>
+    <p class="audio-status" role="status" hidden></p>
+  </div>
 </div>
 </div>
 <div class="no2-copy word_break-break_word content-stretch flex type-regular gap-72px items-center justify-center leading-1-5 relative shrink-0 text-hex_1e1e1e text-22px text-justify tracking-_0-242px w-full" data-node-id="66:2208">

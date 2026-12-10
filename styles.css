@@ -67,7 +67,7 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 .no2-title { width: 40.9375%; aspect-ratio: 524 / 333; }
 .no2-photo { width: 72.578125%; height: 100%; }
 .no2-overprint { left: -37.62%; top: 37.72%; width: 46.62%; aspect-ratio: 433.042 / 138.918; }
-.no2-player { position: absolute; bottom: 0; left: 0; width: calc(27.42% - 20px); }
+.no2-player { position: absolute; bottom: 0; left: 0; width: 27.421875%; }
 .epilogue-quote { --quote-decoration: #aaa; padding-inline-start: 34px; }
 .epilogue-quote-mark { position: absolute; left: 0; top: 1px; width: 23px; height: auto; opacity: .32; }
 .epilogue-quote::before {
@@ -154,15 +154,6 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
   --audio-time: #c5cbd0;
 }
 .audio-player-panel { display: flex; flex-direction: column; align-items: center; gap: 3px; }
-.audio-player-inline {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 0 24px;
-  align-items: start;
-  --audio-played: #1e1e1e;
-  --audio-remaining: #d9d9d9;
-  --audio-time: #555;
-}
 .audio-toggle {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 44px; min-width: 44px; border: 0; padding: 0; background: transparent;
@@ -192,9 +183,6 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 }
 .audio-current { grid-area: elapsed; }
 .audio-duration { grid-area: duration; text-align: right; }
-.audio-player-inline .audio-toggle-icon { filter: brightness(0) invert(.118); }
-.audio-player-inline .audio-timeline { grid-template-rows: 35px auto; }
-.audio-player-inline .audio-seek { height: 44px; }
 .audio-seek {
   grid-area: seek;
   appearance: none;
@@ -215,7 +203,6 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 .audio-seek:enabled:is(:focus-visible,:active)::-webkit-slider-thumb { opacity: 1; }
 .audio-seek:enabled:is(:focus-visible,:active)::-moz-range-thumb { opacity: 1; }
 .audio-status { position: absolute; z-index: 2; bottom: calc(100% + 5px); right: 0; max-width: 265px; padding: 6px 10px; background: var(--paper); color: var(--ink); border: 1px solid #656565; font-size: 13px; line-height: 1.4; }
-.audio-player-inline .audio-status { right: auto; left: 0; }
 h2:focus, .chapter:focus, .hero:focus { outline: none; }
 .reading-nav { position: fixed; inset: 0; z-index: 6; pointer-events: none; }
 .reading-line { position: absolute; inset: 0 0 auto; height: 3px; background: #c4c9ce80; }
@@ -378,7 +365,7 @@ h2:focus, .chapter:focus, .hero:focus { outline: none; }
   .change-photo-tag { right: auto; left: 0; top: 10%; width: auto; }
   .change-rule { display: none; }
 
-  .no2-player { position: static; width: 100%; margin-top: 12px; }
+  .no2-player { position: static; width: min(100%, 351px); margin: 12px auto 0; }
   .no2-quote { width: 100%; }
   .quote-rule { width: 92%; }
   .no2-quote > div:nth-child(2) { width: 100%; }
@@ -597,6 +584,8 @@ h2:focus, .chapter:focus, .hero:focus { outline: none; }
   background: transparent;
   text-align: center;
 }
+/* Figma 120:24: 351 px, with 4 px on the left and 24 px on the right. */
+.no2-player.audio-panel { padding: 0 24px 4px 4px; }
 .audio-panel > .paper-audio-heading {
   color: #1e1e1e;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
