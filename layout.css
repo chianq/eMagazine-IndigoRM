@@ -1,0 +1,325 @@
+/* Editorial layout values from the IndigoRM Figma frame. */
+.-scale-y-100 { scale:1 -1; }
+.translate-x-minus-half { --translate-x:-50%; translate:var(--translate-x,0) var(--translate-y,0); }
+.absolute { position:absolute; }
+.aspect-1793-407 { aspect-ratio:1793/407; }
+.aspect-2424-1106 { aspect-ratio:2424/1106; }
+.aspect-2446-996 { aspect-ratio:2446/996; }
+.aspect-378-257 { aspect-ratio:378/257; }
+.aspect-424-420 { aspect-ratio:424/420; }
+.aspect-835-486 { aspect-ratio:835/486; }
+.bg-hex_195890 { background-color:#195890; }
+.bg-hex_3b3b3b { background-color:#3b3b3b; }
+.bg-hex_656565 { background-color:#656565; }
+.bg-hex_f0f0f0 { background-color:#f0f0f0; }
+.block { display:block; }
+.border { border-width:1px; }
+.border-3 { border-width:3px; }
+.border-hex_1e1e1e { border-color:#1e1e1e; }
+.border-hex_f0f0f0 { border-color:#f0f0f0; }
+.border-solid { border-style:solid; }
+.bottom-0 { bottom:0; }
+.bottom-113px { bottom:113px; }
+.bottom-132px { bottom:132px; }
+.bottom-145-45px { bottom:145.45px; }
+.bottom-198px { bottom:198px; }
+.bottom-231px { bottom:231px; }
+.col-1 { grid-column:1; }
+.content-stretch { align-content:stretch; }
+.decoration-from-font { text-decoration-thickness:from-font; }
+.decoration-solid { text-decoration-style:solid; }
+.flex { display:flex; }
+.flex-1_0_0 { flex:1 0 0; }
+.flex-col { flex-direction:column; }
+.flex-none { flex:none; }
+.flex-row { flex-direction:row; }
+.gap-12px { gap:12px; }
+.gap-16px { gap:16px; }
+.gap-20px { gap:20px; }
+.gap-24px { gap:24px; }
+.gap-32px { gap:32px; }
+.gap-36px { gap:36px; }
+.gap-40px { gap:40px; }
+.gap-56px { gap:56px; }
+.gap-60px { gap:60px; }
+.gap-68px { gap:68px; }
+.gap-72px { gap:72px; }
+.gap-8px { gap:8px; }
+.grid-cols-max_content { grid-template-columns:max-content; }
+.grid-rows-max_content { grid-template-rows:max-content; }
+.h-0 { height:0; }
+.h-100-07pct { height:100.07%; }
+.h-115-08pct { height:115.08%; }
+.h-1167-66pct { height:1167.66%; }
+.h-116pct { height:116%; }
+.h-117-9pct { height:117.9%; }
+.h-1184-58pct { height:1184.58%; }
+.h-138-918px { height:138.918px; }
+.h-148px { height:148px; }
+.h-149px { height:149px; }
+.h-14px { height:14px; }
+.h-156-87pct { height:156.87%; }
+.h-158-29pct { height:158.29%; }
+.h-182px { height:182px; }
+.h-231px { height:231px; }
+.h-23px { height:23px; }
+.h-255-53pct { height:255.53%; }
+.h-27px { height:27px; }
+.h-29px { height:29px; }
+.h-333px { height:333px; }
+.h-343px { height:343px; }
+.h-353px { height:353px; }
+.h-397px { height:397px; }
+.h-407px { height:407px; }
+.h-439px { height:439px; }
+.h-441px { height:441px; }
+.h-461px { height:461px; }
+.h-471px { height:471px; }
+.h-476px { height:476px; }
+.h-541px { height:541px; }
+.h-589-651px { height:589.651px; }
+.h-69px { height:69px; }
+.h-707px { height:707px; }
+.h-70px { height:70px; }
+.h-724px { height:724px; }
+.h-783px { height:783px; }
+.h-800px { height:800px; }
+.h-900px { height:900px; }
+.h-946px { height:946px; }
+.h-full { height:100%; }
+.inline-grid { display:inline-grid; }
+.inset-_2-4px__0-11pct { inset:-2.4px -0.11%; }
+.inset-_2-4px__0-13pct { inset:-2.4px -0.13%; }
+.inset-_2-4px__0-15pct { inset:-2.4px -0.15%; }
+.inset-_2-4px__0-16pct { inset:-2.4px -0.16%; }
+.inset-_2-4px__0-21pct { inset:-2.4px -0.21%; }
+.inset-_2-4px__0-22pct { inset:-2.4px -0.22%; }
+.inset-_2-4px__0-26pct { inset:-2.4px -0.26%; }
+.inset-_2-4px__0-29pct { inset:-2.4px -0.29%; }
+.inset-0 { inset:0; }
+.inset-0__1px { inset:0 -1px; }
+.items-center { align-items:center; }
+.items-end { align-items:flex-end; }
+.items-start { align-items:flex-start; }
+.justify-between { justify-content:space-between; }
+.justify-center { justify-content:center; }
+.justify-end { justify-content:flex-end; }
+.leading-0 { line-height:0; }
+.leading-1-5 { line-height:1.5; }
+.leading-2-5 { line-height:2.5; }
+.leading-normal { line-height:normal; }
+.left-_0-03pct { left:-0.03%; }
+.left-_0-27pct { left:-0.27%; }
+.left-_12-58pct { left:-12.58%; }
+.left-_14-3pct { left:-14.3%; }
+.left-_17-85pct { left:-17.85%; }
+.left-_26-61pct { left:-26.61%; }
+.left-_349-5px { left:-349.5px; }
+.left-_54-03pct { left:-54.03%; }
+.left-0 { left:0; }
+.left-0-05pct { left:0.05%; }
+.left-174px { left:174px; }
+.left-17px { left:17px; }
+.left-24px { left:24px; }
+.left-591px { left:591px; }
+.left-66px { left:66px; }
+.left-75px { left:75px; }
+.left-76px { left:76px; }
+.left-80px { left:80px; }
+.left-998px { left:998px; }
+.left-calc-29-17pct_8-5px { left:calc(29.17% - 8.5px); }
+.left-calc-33-33pct-29px { left:calc(33.33% + 29px); }
+.left-calc-41-67pct-25px { left:calc(41.67% + 25px); }
+.left-calc-45-83pct-31px { left:calc(45.83% + 31px); }
+.left-calc-54-17pct_24px { left:calc(54.17% - 24px); }
+.left-calc-66-67pct_20px { left:calc(66.67% - 20px); }
+.left-calc-66-67pct_6px { left:calc(66.67% - 6px); }
+.left-calc-70-83pct_395px { left:calc(70.83% - 395px); }
+.lowercase { text-transform:lowercase; }
+.max-w-none { max-width:none; }
+.mb-0 { margin-bottom:0; }
+.min-w-full { min-width:100%; }
+.min-w-px { min-width:1px; }
+.mix-blend-overlay { mix-blend-mode:overlay; }
+.ml-0 { margin-left:0; }
+.ms-calc-var-__list_marker_font_size-0-1-5-0 { margin-inline-start:calc(var(--list-marker-font-size,0)*1.5*0); }
+.mt-0 { margin-top:0; }
+.mt-35px { margin-top:35px; }
+.object-bottom { object-position:bottom; }
+.object-cover { object-fit:cover; }
+.opacity-76 { opacity:.76; }
+.overflow-clip { overflow:clip; }
+.overflow-hidden { overflow:hidden; }
+.p-20px { padding:20px; }
+.pb-100px { padding-bottom:100px; }
+.pb-166px { padding-bottom:166px; }
+.pb-60px { padding-bottom:60px; }
+.pb-80px { padding-bottom:80px; }
+.place-items-start { place-items:start; }
+.pointer-events-auto { pointer-events:auto; }
+.pointer-events-none { pointer-events:none; }
+.pt-100px { padding-top:100px; }
+.pt-120px { padding-top:120px; }
+.pt-160px { padding-top:160px; }
+.pt-20px { padding-top:20px; }
+.pt-60px { padding-top:60px; }
+.px-12px { padding-inline:12px; }
+.px-16px { padding-inline:16px; }
+.px-80px { padding-inline:80px; }
+.py-100px { padding-block:100px; }
+.py-20px { padding-block:20px; }
+.py-60px { padding-block:60px; }
+.py-8px { padding-block:8px; }
+.relative { position:relative; }
+.right-0 { right:0; }
+.right-314px { right:314px; }
+.right-412px { right:412px; }
+.right-438px { right:438px; }
+.right-50px { right:50px; }
+.right-59px { right:59px; }
+.right-716px { right:716px; }
+.rotate-180 { rotate:180deg; }
+.rotate-45 { rotate:45deg; }
+.row-1 { grid-row:1; }
+.self-stretch { align-self:stretch; }
+.shrink-0 { flex-shrink:0; }
+.size-148px { width:148px; height:148px; }
+.size-3-235px { width:3.235px; height:3.235px; }
+.size-34px { width:34px; height:34px; }
+.size-368px { width:368px; height:368px; }
+.size-36px { width:36px; height:36px; }
+.size-4-575px { width:4.575px; height:4.575px; }
+.size-full { width:100%; height:100%; }
+.sticky { position:sticky; }
+.text_underline_position-from_font { text-underline-position:from-font; }
+.text-0px { font-size:0px; }
+.text-100px { font-size:100px; }
+.text-16px { font-size:16px; }
+.text-200px { font-size:200px; }
+.text-20px { font-size:20px; }
+.text-22px { font-size:22px; }
+.text-30px { font-size:30px; }
+.text-40px { font-size:40px; }
+.text-83px { font-size:83px; }
+.text-center { text-align:center; }
+.text-hex_062e5d33 { color:#062e5d33; }
+.text-hex_1e1e1e { color:#1e1e1e; }
+.text-hex_3b3b3b { color:#3b3b3b; }
+.text-hex_656565 { color:#656565; }
+.text-hex_f0f0f0 { color:#f0f0f0; }
+.text-justify { text-align:justify; }
+.text-right { text-align:right; }
+.top-_0-07pct { top:-0.07%; }
+.top-_0-45px { top:-0.45px; }
+.top-_124-71pct { top:-124.71%; }
+.top-_27-95pct { top:-27.95%; }
+.top-_46-7pct { top:-46.7%; }
+.top-_483-6pct { top:-483.6%; }
+.top-_563-63pct { top:-563.63%; }
+.top-_673-36pct { top:-673.36%; }
+.top-_7-54pct { top:-7.54%; }
+.top-_789-82pct { top:-789.82%; }
+.top-_8-95pct { top:-8.95%; }
+.top-_8pct { top:-8%; }
+.top-0 { top:0; }
+.top-0-05px { top:0.05px; }
+.top-0-61pct { top:0.61%; }
+.top-100px { top:100px; }
+.top-101px { top:101px; }
+.top-189px { top:189px; }
+.top-190px { top:190px; }
+.top-204-05px { top:204.05px; }
+.top-222px { top:222px; }
+.top-22px { top:22px; }
+.top-283px { top:283px; }
+.top-391px { top:391px; }
+.top-46px { top:46px; }
+.top-558px { top:558px; }
+.top-611px { top:611px; }
+.top-635px { top:635px; }
+.top-671px { top:671px; }
+.top-86px { top:86px; }
+.top-95px { top:95px; }
+.tracking-_0-176px { letter-spacing:-0.176px; }
+.tracking-_0-242px { letter-spacing:-0.242px; }
+.tracking-_0-33px { letter-spacing:-0.33px; }
+.tracking-_0-913px { letter-spacing:-0.913px; }
+.tracking-_12px { letter-spacing:-12px; }
+.tracking-_2-4px { letter-spacing:-2.4px; }
+.tracking-_6px { letter-spacing:-6px; }
+.translate-x-half { --translate-x:50%; translate:var(--translate-x,0) var(--translate-y,0); }
+.translate-x-full { --translate-x:100%; translate:var(--translate-x,0) var(--translate-y,0); }
+.translate-y-full { --translate-y:100%; translate:var(--translate-x,0) var(--translate-y,0); }
+.type-bold { font-weight:700; font-style:normal; }
+.type-bold-italic { font-weight:700; font-style:italic; }
+.type-italic { font-weight:400; font-style:italic; }
+.type-light { font-weight:300; font-style:normal; }
+.type-light-italic { font-weight:300; font-style:italic; }
+.type-medium { font-weight:500; font-style:normal; }
+.type-medium-italic { font-weight:500; font-style:italic; }
+.type-regular { font-weight:400; font-style:normal; }
+.underline { text-decoration-line:underline; }
+.uppercase { text-transform:uppercase; }
+.w-0 { width:0; }
+.w-100-06pct { width:100.06%; }
+.w-100-53pct { width:100.53%; }
+.w-104px { width:104px; }
+.w-125-17pct { width:125.17%; }
+.w-128-61pct { width:128.61%; }
+.w-1280px { width:1280px; }
+.w-1440px { width:1440px; }
+.w-152pct { width:152%; }
+.w-153-22pct { width:153.22%; }
+.w-173px { width:173px; }
+.w-17px { width:17px; }
+.w-192px { width:192px; }
+.w-209-16pct { width:209.16%; }
+.w-262-5px { width:262.5px; }
+.w-264px { width:264px; }
+.w-27px { width:27px; }
+.w-282px { width:282px; }
+.w-307px { width:307px; }
+.w-331px { width:331px; }
+.w-335px { width:335px; }
+.w-341px { width:341px; }
+.w-352px { width:352px; }
+.w-364px { width:364px; }
+.w-378-667px { width:378.667px; }
+.w-379px { width:379px; }
+.w-387px { width:387px; }
+.w-395px { width:395px; }
+.w-409px { width:409px; }
+.w-419px { width:419px; }
+.w-433-042px { width:433.042px; }
+.w-479px { width:479px; }
+.w-480px { width:480px; }
+.w-481px { width:481px; }
+.w-512px { width:512px; }
+.w-517px { width:517px; }
+.w-519px { width:519px; }
+.w-524px { width:524px; }
+.w-525px { width:525px; }
+.w-54-885px { width:54.885px; }
+.w-558px { width:558px; }
+.w-559px { width:559px; }
+.w-563px { width:563px; }
+.w-570px { width:570px; }
+.w-582px { width:582px; }
+.w-591px { width:591px; }
+.w-602px { width:602px; }
+.w-603px { width:603px; }
+.w-628px { width:628px; }
+.w-674px { width:674px; }
+.w-716px { width:716px; }
+.w-724px { width:724px; }
+.w-809px { width:809px; }
+.w-810px { width:810px; }
+.w-826px { width:826px; }
+.w-929px { width:929px; }
+.w-94px { width:94px; }
+.w-99-91pct { width:99.91%; }
+.w-full { width:100%; }
+.w-min_content { width:min-content; }
+.whitespace-nowrap { white-space:nowrap; }
+.whitespace-pre-wrap { white-space:pre-wrap; }
+.word_break-break_word { word-break:break-word; }
