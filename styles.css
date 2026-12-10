@@ -155,9 +155,47 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 }
 .audio-player-panel { display: flex; flex-direction: column; align-items: center; gap: 3px; }
 .audio-toggle {
+  position: relative;
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 44px; min-width: 44px; border: 0; padding: 0; background: transparent;
 }
+.audio-play-tooltip {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: calc(100% + 8px);
+  inset-inline-start: 50%;
+  translate: -50% -3px;
+  padding: 3px 8px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: #000;
+  font-size: 16px;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.5;
+  letter-spacing: .012em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease-out, translate 280ms ease-out;
+}
+.audio-toggle:not(.is-playing):focus-visible .audio-play-tooltip {
+  opacity: 1;
+  translate: -50% 0;
+  transition-delay: 170ms;
+}
+@media (hover: hover) {
+  .audio-toggle:not(.is-playing):hover .audio-play-tooltip {
+    opacity: 1;
+    translate: -50% 0;
+    transition-delay: 170ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .audio-toggle .audio-play-tooltip { transition: none; }
+}
+
 .audio-toggle-icon {
   display: grid;
   width: 44px;
